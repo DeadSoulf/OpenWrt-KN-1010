@@ -10,11 +10,12 @@ git checkout --detach "$OPENWRT_SHA"
 test "$(git rev-parse HEAD)" = "$OPENWRT_SHA"
 grep -q '^TARGET_DEVICES += keenetic_kn-1010' target/linux/ramips/image/mt7621.mk
 
+grep -E '^src-git(-full)? (packages|luci|routing) ' feeds.conf.default > feeds.conf
 ./scripts/feeds update -a
 ./scripts/feeds install -a
 cp "$WORKDIR/config/kn-1010.config" .config
 make defconfig
-grep -q '^CONFIG_TARGET_DEVICE_ramips_mt7621_DEVICE_keenetic_kn-1010=y$' .config || {
+grep -q '^CONFIG_TARGET_ramips_mt7621_DEVICE_keenetic_kn-1010=y$' .config || {
   echo "ERROR: KN-1010 image target is missing after defconfig" >&2; exit 1;
 }
 make download -j4
