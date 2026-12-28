@@ -1,0 +1,9 @@
+# Changelog
+
+## Unreleased — 2026-12-28
+
+- Initialized the OpenWrt KN-1010 project in `main`.
+- Added reproducible, source-SHA-pinned experimental GitHub Actions build configuration.
+- Added initial LuCI Russian, WireGuard, USB storage, SFTP and ZeroTier package selections.
+- Added artifact verification gate for factory, sysupgrade and initramfs images.
+- Firmware remains experimental; device-side installation is not authorized or performed.
